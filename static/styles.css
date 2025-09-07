@@ -1,0 +1,71 @@
+body {
+    font-family: 'JetBrainsMonoNL Nerd Font Mono';
+
+    margin: 20px auto;
+    padding: 20px;
+
+    background-color: #282828;
+    color: #ffffff;
+}
+
+form {
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: auto;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+}
+
+input, button {
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 6px;
+}
+
+button {
+    background: #28a745;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #218838;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    margin: auto;
+}
+
+.gallery a {
+    display: block;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery a:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.8);
+}
+
+.gallery img {
+    width: 100%;
+    display: block;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+a {
+    color: #00ff00;
+}

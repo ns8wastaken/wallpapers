@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Wallpapers</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <h1>Wallpapers</h1>
+
+    <a href="/upload">Add Wallpaper</a>
+
+    <div class="gallery">
+        {% for wallpaper in wallpapers %}
+        <a href="{{ wallpaper.0 }}" class="wallpaper">
+            <img src="{{ wallpaper.1 }}" alt="{{ wallpaper.2 }}">
+        </a>
+        {% endfor %}
+    </div>
+</body>
+</html>

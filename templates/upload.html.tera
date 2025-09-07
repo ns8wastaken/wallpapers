@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Add Wallpaper</title>
+        <link rel="stylesheet" href="/static/styles.css">
+    </head>
+
+    <body>
+        <h1>Add New Wallpaper</h1>
+
+        <p><a href="/wallpapers">View Wallpapers</a></p>
+
+        <form method="post" action="/upload" enctype="multipart/form-data">
+            <label>
+                URL (Link to wallpaper page):
+                <input type="url" name="url" required placeholder="https://example.com/wallpaper">
+            </label>
+            <label>
+                Image Source:
+                <input type="url" name="src" placeholder="https://example.com/image.jpg">
+            </label>
+            <label>
+                Alt Text (Description):
+                <input type="text" name="alt" required placeholder="Describe the wallpaper">
+            </label>
+
+            <button type="submit">Add Wallpaper</button>
+        </form>
+
+        {% if message %}
+        <p style="color: {{ color }};">{{ message }}</p>
+        {% endif %}
+    </body>
+</html>
