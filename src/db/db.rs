@@ -24,6 +24,8 @@ pub async fn db_add_wallpaper(
     conn: &mut Connection<WallpapersDb>,
     wal: (String, String, String, String) // src, url, title (alt), tags
 ) -> Result<SqliteQueryResult, sqlx::Error> {
+    println!("0");
+
     // Insert the wallpaper metadata
     sqlx::query(ADD_WALLPAPER_IF_NOT_EXISTS)
         .bind(&wal.0)
@@ -31,6 +33,7 @@ pub async fn db_add_wallpaper(
         .bind(&wal.2)
         .execute(&mut ***conn)
         .await?;
+    println!("1");
 
     // Get the wallpaper's ID
     let wallpaper_id: i64 = sqlx::query_scalar(GET_WALLPAPER_ID)
@@ -38,6 +41,7 @@ pub async fn db_add_wallpaper(
         .bind(&wal.1)
         .fetch_one(&mut ***conn)
         .await?;
+    println!("2");
 
     for tag in wal.3.split(',') {
         let tag = tag.trim();
@@ -47,12 +51,14 @@ pub async fn db_add_wallpaper(
             .bind(&tag)
             .execute(&mut ***conn)
             .await?;
+        println!("3");
 
         // Get the tag's ID
         let tag_id: i64 = sqlx::query_scalar(GET_TAG_ID)
             .bind(&tag)
             .fetch_one(&mut ***conn)
             .await?;
+        println!("4");
 
         // Link the wallpaper and the tag
         sqlx::query(LINK_WALLPAPER_TAG)
@@ -60,6 +66,7 @@ pub async fn db_add_wallpaper(
             .bind(&tag_id)
             .execute(&mut ***conn)
             .await?;
+        println!("5");
     }
 
     Ok(SqliteQueryResult::default())

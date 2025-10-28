@@ -17,8 +17,8 @@ struct WallpaperForm<'a> {
     pub tags: &'a str,
 }
 
-#[post("/upload", data = "<form>")]
-async fn add_wallpaper(
+#[post("/api/upload", data = "<form>")]
+async fn upload_wallpaper(
     form: Form<WallpaperForm<'_>>,
     mut conn: Connection<WallpapersDb>
 ) -> Template {
@@ -36,7 +36,7 @@ async fn add_wallpaper(
         ),
         Err(e) => Template::render(
             "upload",
-            context! { color: "#ff0000", message: format!("Failed to add wallpaper {e}") }
+            context! { color: "#ff0000", message: format!("Failed to add wallpaper: {e}") }
         )
     }
 }
@@ -71,7 +71,7 @@ async fn rocket() -> _ {
         .mount("/static", FileServer::from("static/"))
         .mount("/", routes![
             wallpapers,
-            add_wallpaper,
+            upload_wallpaper,
             upload
         ])
 }

@@ -15,7 +15,8 @@ pub const INIT_DB: &str = r#"
         wallpaper_id INTEGER,
         tag_id INTEGER,
         FOREIGN KEY (wallpaper_id) REFERENCES wallpapers(id),
-        FOREIGN KEY (tag_id) REFERENCES tags(id)
+        FOREIGN KEY (tag_id) REFERENCES tags(id),
+        UNIQUE (wallpaper_id, tag_id)
     );
 "#;
 
@@ -48,5 +49,5 @@ pub const LINK_WALLPAPER_TAG: &str = r#"
 "#;
 
 pub const GET_ALL_WALLPAPERS: &str = r#"
-    SELECT * FROM wallpapers;
+    SELECT url, src, title FROM wallpapers;
 "#;

@@ -1,5 +1,13 @@
+@font-face {
+    font-family: "KawaiiTegaki";
+    src: url("/static/KawaiiTegaki.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
 body {
-    font-family: 'JetBrainsMonoNL Nerd Font Mono';
+    font-family: "KawaiiTegaki";
+    font-size: 20px;
 
     margin: 20px auto;
     padding: 20px;
@@ -21,20 +29,34 @@ label {
     flex-direction: column;
 }
 
-input, button {
+ul#tags {
+    margin: 10px;
+}
+
+ul#tags:empty {
+    display: none;
+}
+
+button.remove-tag {
+    border-radius: 6px;
+    margin-left: 6px;
+    cursor: pointer;
+}
+
+input, button[type="submit"] {
     padding: 8px;
     margin-top: 5px;
     border-radius: 6px;
 }
 
-button {
+button[type="submit"] {
     background: #28a745;
     color: white;
     border: none;
     cursor: pointer;
 }
 
-button:hover {
+button[type="submit"]:hover {
     background: #218838;
 }
 

@@ -8,21 +8,27 @@
     <body>
         <h1>Add New Wallpaper</h1>
 
-        <p><a href="/wallpapers">View Wallpapers</a></p>
+        <p><a href="/">View Wallpapers</a></p>
 
-        <form method="post" action="/upload" enctype="multipart/form-data">
+        <form method="POST" action="/api/upload" enctype="multipart/form-data">
             <label>
                 URL (Link to wallpaper page):
                 <input type="url" name="url" required placeholder="https://example.com/wallpaper">
             </label>
             <label>
-                Image Source:
+                Image Source (Link to wallpaper image):
                 <input type="url" name="src" placeholder="https://example.com/image.jpg">
             </label>
             <label>
                 Alt Text (Description):
                 <input type="text" name="alt" required placeholder="Describe the wallpaper">
             </label>
+            <div class="tag-input">
+                <label for="tagInput">Tags:</label>
+                <ul id="tags"></ul>
+                <input type="text" id="tagInput" placeholder="Add a tag..." />
+            </div>
+            <input type="hidden" name="tags" id="hiddenTags">
 
             <button type="submit">Add Wallpaper</button>
         </form>
@@ -31,4 +37,6 @@
         <p style="color: {{ color }};">{{ message }}</p>
         {% endif %}
     </body>
+
+    <script src=/static/add_tags.js></script>
 </html>
